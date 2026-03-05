@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#0b0b10"/>
+<title>JB29 VIBE CHECK — Brainrot XXL</title>
+<style>
+:root{
+  --bg:#0b0b10;
+  --card:rgba(255,255,255,.06);
+  --card2:rgba(255,255,255,.04);
+  --stroke:rgba(255,255,255,.10);
+  --stroke2:rgba(255,255,255,.14);
+  --text:#f6f6ff;
+  --muted:rgba(246,246,255,.72);
+  --muted2:rgba(246,246,255,.50);
+  --blue:#2b7cff;
+  --pink:#ff2bd6;
+  --green:#00d084;
+  --yellow:#ffcc00;
+  --shadow:0 18px 54px rgba(0,0,0,.62);
+  --r:22px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  background:
+    radial-gradient(1100px 800px at 80% 25%, rgba(43,124,255,.11), transparent 60%),
+    radial-gradient(1100px 800px at 25% 80%, rgba(255,43,214,.10), transparent 60%),
+    radial-gradient(900px 650px at 50% 55%, rgba(0,208,132,.06), transparent 62%),
+    var(--bg);
+  color:var(--text);
+  display:flex; align-items:center; justify-content:center;
+  padding:18px;
+  overflow-x:hidden;
+}
+
+/* animated grain */
+body:before{
+  content:"";
+  position:fixed; inset:-40%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay; pointer-events:none; opacity:.28;
+  transform:rotate(8deg);
+  animation:grain 6s steps(10) infinite;
+}
+@keyframes grain{
+  0%{transform:translate(0,0) rotate(8deg)}
+  25%{transform:translate(-2%,2%) rotate(8deg)}
+  50%{transform:translate(2%,-3%) rotate(8deg)}
+  75%{transform:translate(-3%,-2%) rotate(8deg)}
+  100%{transform:translate(0,0) rotate(8deg)}
+}
+
+.app{width:min(680px,100%); position:relative; z-index:1;}
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px;}
+.brand{
+  display:flex; align-items:center; gap:10px;
+  padding:10px 14px; border-radius:999px;
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--stroke);
+  box-shadow:0 10px 26px rgba(0,0,0,.35);
+  backdrop-filter: blur(10px);
+  user-select:none;
+}
+.dot{width:10px;height:10px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pink),var(--blue));
+  box-shadow:0 0 0 4px rgba(255,43,214,.12);
+}
+.brand b{letter-spacing:.35px}
+.pills{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+.pill{
+  padding:9px 12px; border-radius:999px;
+  border:1px solid var(--stroke);
+  background:rgba(255,255,255,.04);
+  color:var(--muted);
+  font-size:12px;
+  user-select:none;
+}
+.pill b{color:var(--text)}
+.pill.on{border-color:rgba(0,208,132,.25); background:rgba(0,208,132,.10)}
+.pill.warn{border-color:rgba(255,204,0,.25); background:rgba(255,204,0,.08)}
+
+.screen{
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+  border:1px solid var(--stroke);
+  border-radius:var(--r);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.header{
+  padding:18px 18px 12px;
+  background:linear-gradient(180deg, rgba(255,255,255,.06), transparent);
+}
+h1{margin:0;font-size:30px;line-height:1.08;letter-spacing:.2px}
+.sub{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.35}
+.content{padding:16px 18px 18px}
+.row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+
+.btn{
+  appearance:none; border:none; cursor:pointer;
+  padding:12px 14px;
+  border-radius:14px;
+  font-weight:900;
+  color:var(--text);
+  background:rgba(255,255,255,.07);
+  border:1px solid var(--stroke2);
+  box-shadow:0 10px 22px rgba(0,0,0,.28);
+  transition:transform .12s ease, filter .12s ease;
+  user-select:none;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn.primary{background:linear-gradient(135deg,var(--blue),#66a3ff)}
+.btn.pink{background:linear-gradient(135deg,var(--pink),#ff6be7)}
+.btn.good{background:linear-gradient(135deg,var(--green),#63ffb9); color:#07120d}
+.btn.warn{background:linear-gradient(135deg,var(--yellow),#ffe27a); color:#0b0b10}
+.btn.ghost{background:transparent; border:1px dashed rgba(255,255,255,.18); color:var(--muted); box-shadow:none}
+.btn.small{padding:10px 12px; font-size:13px; border-radius:12px}
+.btn:disabled{opacity:.45; cursor:not-allowed; transform:none}
+
+.bar{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:10px;
+  padding:12px 18px;
+  border-top:1px solid var(--stroke);
+  background:rgba(0,0,0,.18);
+}
+.meta{color:var(--muted); font-size:13px}
+.meta b{color:var(--text)}
+
+.panel{
+  background:rgba(0,0,0,.16);
+  border:1px solid var(--stroke);
+  border-radius:16px;
+  padding:14px;
+}
+.input, textarea{
+  width:100%;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(0,0,0,.18);
+  color:var(--text);
+  font-size:13px;
+  outline:none;
+}
+textarea{resize:vertical; min-height:92px}
+.hint{margin-top:10px; color:var(--muted2); font-size:12px; line-height:1.35}
+
+.grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+@media (max-width:430px){ .grid{grid-template-columns:1fr} h1{font-size:28px} }
+
+.chip{
+  text-align:left;
+  padding:12px 12px;
+  border-radius:16px;
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--stroke);
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  -webkit-tap-highlight-color: transparent;
+  user-select:none;
+}
+.chip .t{font-weight:900; letter-spacing:.2px}
+.chip .d{margin-top:4px; font-size:12px; color:var(--muted)}
+.chip.sel{
+  background:linear-gradient(135deg, rgba(43,124,255,.22), rgba(255,43,214,.14));
+  border-color:rgba(255,255,255,.20);
+  box-shadow:0 12px 26px rgba(43,124,255,.10);
+}
+.chip.sel:after{
+  content:"✓";
+  position:absolute; top:10px; right:10px;
+  width:26px; height:26px;
+  border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.20);
+  font-weight:900;
+}
+
+.hr{height:1px;background:rgba(255,255,255,.08); margin:14px 0}
+.rank{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 10px; border-radius:14px;
+  background:rgba(255,255,255,.06);
+  border:1px solid var(--stroke);
+  margin-top:8px;
+}
+.rank .l{display:flex; align-items:center; gap:10px}
+.tag{font-size:12px; padding:6px 10px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(0,0,0,.14);
+  color:var(--muted);
+}
+.big{font-size:22px; font-weight:900; margin:0}
+.small{font-size:12px; color:var(--muted)}
+
+.toast{
+  position:fixed; left:50%; bottom:18px;
+  transform:translateX(-50%);
+  background:rgba(18,18,26,.92);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:var(--shadow);
+  padding:10px 12px;
+  border-radius:999px;
+  font-size:13px;
+  color:var(--text);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .16s ease, transform .16s ease;
+  z-index:50;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(-2px)}
+
+.errorBox{
+  background:rgba(255,0,80,.10);
+  border:1px solid rgba(255,0,80,.25);
+  color:rgba(255,255,255,.92);
+  border-radius:16px;
+  padding:14px;
+  margin-top:10px;
+  text-align:left;
+  display:none;
+}
+.mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
+
+.poster{
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(0,0,0,.14);
+  overflow:hidden;
+}
+.poster iframe{width:100%; height:540px; border:0; display:block; background:#0b0b10}
+@media (max-width:430px){ .poster iframe{height:520px} }
+
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span><b>JB29 VIBE CHECK</b><span class="small">⚽🐐</span></div>
+    <div class="pills">
+      <div class="pill" id="pillChaos">Chaos: <b id="chaosTxt">OFF</b></div>
+      <div class="pill warn" id="pillXXL">XXL: <b>ON</b></div>
+    </div>
+  </div>
+
+  <!-- START -->
+  <section class="screen" id="scrStart">
+    <div class="header">
+      <h1>Brainrot XXL 🧠</h1>
+      <p class="sub">Link erstellen → im Klassenchat droppen → Freunde wählen 3 Vibes → Ergebnis + Roast + XP + Share-Poster.</p>
+    </div>
+    <div class="content">
+      <div class="panel">
+        <div class="row">
+          <button class="btn primary" id="btnCreate">Link erstellen</button>
+          <button class="btn ghost" id="btnChaos">Chaos Mode</button>
+          <button class="btn" id="btnClass">Classboard</button>
+          <button class="btn pink" id="btnHow">How it works</button>
+        </div>
+        <div class="hint">Pro-Tipp: Schreib dazu „<b>Rate meinen Vibe 💀</b>“ – dann klicken mehr. Und: Ergebnis screenshotten → posten.</div>
+      </div>
+
+      <div class="errorBox" id="errBox">
+        <div style="font-weight:900;margin-bottom:6px;">Oops – Crash beim Start.</div>
+        <div class="small">Screenshot bitte schicken:</div>
+        <div class="mono" id="errMsg" style="margin-top:8px;white-space:pre-wrap;"></div>
+      </div>
+
+      <div class="hr"></div>
+      <div class="small">
+        Project & made for <b>Justus’ Birthday 🎂</b> — „JB29 GOAT“ Edition.<br>
+        Hinweis (13+): empfohlen ab 13 Jahren. Datenschutz: keine Cookies/Tracking. Speicherung lokal (localStorage).
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="screen" id="scrHow" style="display:none;">
+    <div class="header">
+      <h1>Wie das funktioniert 👀</h1>
+      <p class="sub">Ohne Backend, trotzdem viral. (Link-Loop)</p>
+    </div>
+    <div class="content">
+      <div class="panel">
+        <div class="rank">
+          <div class="l">1️⃣ <div><div style="font-weight:900">Du erstellst einen Link</div><div class="small">und postest ihn in den Chat.</div></div></div>
+          <div class="tag">Create</div>
+        </div>
+        <div class="rank">
+          <div class="l">2️⃣ <div><div style="font-weight:900">Freunde wählen 3 Vibes</div><div class="small">Tap, Tap, Tap. Fertig.</div></div></div>
+          <div class="tag">Vote</div>
+        </div>
+        <div class="rank">
+          <div class="l">3️⃣ <div><div style="font-weight:900">Return-Link wird kopiert</div><div class="small">Voter schickt ihn zurück an JB29.</div></div></div>
+          <div class="tag">Return</div>
+        </div>
+        <div class="rank">
+          <div class="l">4️⃣ <div><div style="font-weight:900">JB29 öffnet Return-Link</div><div class="small">Vote wird lokal gespeichert → Ergebnis + Poster.</div></div></div>
+          <div class="tag">Result</div>
+        </div>
+        <div class="hint">Das ist kein echtes Social Network – aber für Schule reicht’s, weil der Loop über den Chat läuft.</div>
+      </div>
+    </div>
+    <div class="bar">
+      <div class="meta">Tipp: Ergebnisse als <b>Poster</b> screenshotten.</div>
+      <div class="row">
+        <button class="btn ghost small" id="btnBackHow">Zurück</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATE -->
+  <section class="screen" id="scrCreate" style="display:none;">
+    <div class="header">
+      <h1>Dein Link 🔗</h1>
+      <p class="sub">Kopieren & schicken. Je mehr Votes → mehr XP → höheres Level.</p>
+    </div>
+    <div class="content">
+      <div class="panel">
+        <div class="small" style="margin-bottom:8px;">Dein persönlicher Vote-Link:</div>
+        <input class="input mono" id="linkBox" readonly>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn good" id="btnCopyLink">Copy</button>
+          <button class="btn pink" id="btnCopyMsg">Copy Message</button>
+          <button class="btn" id="btnGoRes">Zu meinen Ergebnissen</button>
+          <button class="btn ghost small" id="btnBackCreate">Zurück</button>
+        </div>
+        <div class="hint">Ohne Backend: Votes landen beim Voter. Der schickt dir nach dem Vote den Return-Link zurück. Du öffnest Return-Link → Vote gespeichert.</div>
+      </div>
+    </div>
+    <div class="bar">
+      <div class="meta">Status: <b>Ready</b> ✅</div>
+      <div class="row"><button class="btn warn small" id="btnTestLink">Test Vote Flow</button></div>
+    </div>
+  </section>
+
+  <!-- VOTE -->
+  <section class="screen" id="scrVote" style="display:none;">
+    <div class="header">
+      <h1>Wähle 3 Vibes 💀</h1>
+      <p class="sub">Nur 3. Nicht mehr. Nicht weniger. (Tap only, kein Long-Press Bug)</p>
+    </div>
+    <div class="content">
+      <div class="grid" id="grid"></div>
+    </div>
+    <div class="bar">
+      <div class="meta">Ausgewählt: <b id="cnt">0</b>/3</div>
+      <div class="row">
+        <button class="btn primary" id="btnSubmit" disabled>Abschicken</button>
+        <button class="btn ghost small" id="btnCancelVote">Abbrechen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="screen" id="scrRes" style="display:none;">
+    <div class="header">
+      <h1>Dein Ergebnis 🐐</h1>
+      <p class="sub">Top Vibe + Roast + XP + Share-Poster. Poste das Poster im Chat.</p>
+    </div>
+    <div class="content">
+      <div class="panel" id="resPanel"></div>
+
+      <div class="row" style="margin-top:12px;">
+        <button class="btn pink" id="btnRoast">Roast Generator 🔥</button>
+        <button class="btn" id="btnRandom">Random Byte 🎲</button>
+        <button class="btn good" id="btnCopyShare">Copy Share Text</button>
+        <button class="btn primary" id="btnPoster">Poster aktualisieren</button>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="panel">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div style="font-weight:900">Share-Poster (SVG, kein Canvas)</div>
+          <span class="tag">Screenshot / Download</span>
+        </div>
+        <div class="hint" style="margin-top:6px;">Du kannst das Poster direkt screenshotten. Oder Download drücken (SVG-Datei).</div>
+        <div class="poster" style="margin-top:10px;">
+          <iframe id="posterFrame" title="Poster Preview"></iframe>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn good" id="btnDownloadPoster">Download Poster</button>
+          <button class="btn" id="btnCopyPosterLink">Copy Poster-Link</button>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="panel">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div style="font-weight:900;">Ping / Signal 👀</div>
+          <span class="tag">Link-only</span>
+        </div>
+        <div class="small" style="margin-top:6px;">Schick jemandem einen kleinen „Ping“. Ohne Backend ist das einfach eine Message + Link.</div>
+        <div class="row" style="margin-top:10px;">
+          <input class="input" id="pingText" placeholder="z.B. Ey rate meinen Vibe 😭" style="flex:1; min-width:220px;">
+          <button class="btn primary" id="btnPing">Ping-Link kopieren</button>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="small">
+        Impressum: Private Demo-Webseite / Spaß-Projekt. Datenschutz: Keine Cookies/Tracking. Speicherung lokal im Browser.
+      </div>
+    </div>
+    <div class="bar">
+      <div class="meta">Level: <b id="lvl">1</b> · XP: <b id="xp">0</b> · Votes: <b id="votes">0</b></div>
+      <div class="row">
+        <button class="btn ghost small" id="btnHome">Home</button>
+        <button class="btn ghost small" id="btnClass2">Classboard</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASSBOARD -->
+  <section class="screen" id="scrClass" style="display:none;">
+    <div class="header">
+      <h1>Classboard 🏆</h1>
+      <p class="sub">Ohne Backend: Export/Import Code. Reicht für Schule. 😈</p>
+    </div>
+    <div class="content">
+      <div class="panel" id="classTop"></div>
+
+      <div class="hr"></div>
+
+      <div class="panel">
+        <div style="font-weight:900">Export (dein Code)</div>
+        <div class="small" style="margin-top:6px;">Kopiere den Code und schick ihn in den Chat. Andere importieren ihn → gemeinsames Klassenboard.</div>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn good" id="btnExport">Export-Code kopieren</button>
+          <button class="btn" id="btnResetClass">Classboard reset</button>
+          <button class="btn ghost small" id="btnBackClass">Zurück</button>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:12px;">
+        <div style="font-weight:900">Import (Code einfügen)</div>
+        <textarea class="input mono" id="importBox" placeholder="Code hier rein…"></textarea>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn primary" id="btnImport">Import</button>
+        </div>
+        <div class="hint">Alles lokal. Keine Server. Kein Tracking. (Wenn was nicht klappt: Code muss mit <b>JB29CLASS|</b> anfangen.)</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  // --------- helpers (ES5) ----------
+  function $(id){ return document.getElementById(id); }
+  function now(){ return new Date().getTime(); }
+  function rnd(n){ return Math.floor(Math.random()*n); }
+  function enc(s){ return encodeURIComponent(String(s||"")); }
+  function dec(s){ try{ return decodeURIComponent(String(s||"")); } catch(e){ return String(s||""); } }
+  function safeJsonParse(s, fallback){ try{ return JSON.parse(s); } catch(e){ return fallback; } }
+
+  function showToast(msg){
+    var t = $("toast");
+    t.innerHTML = msg;
+    t.className = "toast show";
+    if(showToast._tm) clearTimeout(showToast._tm);
+    showToast._tm = setTimeout(function(){ t.className = "toast"; }, 1600);
+  }
+
+  function baseUrl(){
+    var u = window.location.href;
+    var q = u.indexOf("?");
+    if(q>=0) u = u.substring(0,q);
+    var h = u.indexOf("#");
+    if(h>=0) u = u.substring(0,h);
+    return u;
+  }
+
+  function getParam(name){
+    var s = window.location.search || "";
+    if(!s) return "";
+    s = s.substring(1);
+    var parts = s.split("&");
+    for(var i=0;i<parts.length;i++){
+      var kv = parts[i].split("=");
+      if(kv[0]===name) return kv.length>1 ? kv.slice(1).join("=") : "";
+    }
+    return "";
+  }
+
+  function copyText(text){
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ showToast("Copied ✅"); }, function(){ window.prompt("Kopieren:", text); });
+      } else {
+        window.prompt("Kopieren:", text);
+      }
+    }catch(e){
+      window.prompt("Kopieren:", text);
+    }
+  }
+
+  // --------- data ----------
+  var VIBES = [
+    {t:"Aura -1000", d:"komplett cooked"},
+    {t:"Cooked", d:"bro ist done"},
+    {t:"He cooked", d:"actually insane"},
+    {t:"Aura +5000", d:"GOAT energy"},
+    {t:"Sigma", d:"main character"},
+    {t:"Final Boss Mode", d:"endgegner"},
+    {t:"Level 13 Aura", d:"legendary"},
+    {t:"Loot Goblin", d:"klaut alles"},
+    {t:"Skibidi", d:"(ironisch) brainrot"},
+    {t:"Gigachad", d:"no cap"},
+    {t:"Mewing Streak", d:"🤫 jawline grind"},
+    {t:"Wild", d:"bruder was"},
+    {t:"Ehre", d:"stabil von dir"},
+    {t:"1 HP Clutch", d:"He cooked"},
+    {t:"0 Ping", d:"builds schneller als licht"},
+    {t:"Emote Spam", d:"toxic aber funny"},
+    {t:"NPC Moment", d:"side quest"},
+    {t:"Main Character", d:"plot armor"},
+    {t:"Brainrot Edition", d:"💀💀💀"},
+    {t:"GOAT 🐐", d:"justus type"},
+    {t:"Coach’s Favorite", d:"trainiert zu hart"},
+    {t:"Skill Issue", d:"aber cute"},
+    {t:"W-Rizz", d:"chat approved"},
+    {t:"L-Rizz", d:"still tries"},
+    {t:"Touch Grass", d:"rare event"},
+    {t:"Hydrate pls", d:"water arc"},
+    {t:"Siuuu Energy", d:"football vibe"},
+    {t:"Nutmeg Dealer", d:"tunnel king"},
+    {t:"Top Bin", d:"only bangers"},
+    {t:"No Look Pass", d:"chef-kiss"},
+    {t:"Wallahi Wild", d:"yalla vibes"},
+    {t:"Ehrenmann", d:"ehre genommen"},
+    {t:"Chaos Goblin", d:"kommt einfach"},
+    {t:"Legendary Drop", d:"loot level"},
+    {t:"Skibidi Sigma", d:"brainrot deluxe"},
+    {t:"Aura +9999", d:"final form"},
+    {t:"Cooked but Confident", d:"delulu sigma"},
+    {t:"Justus GOAT", d:"birthday buff 🎂"}
+  ];
+
+  var TITLES = [
+    "JB29 GOAT 🐐", "SIGMA DETECTED", "FINAL BOSS MODE", "AURA CHECK",
+    "COOKED 💀", "LEVEL 13 AURA", "BIRTHDAY BUFF 🎂", "TOP BIN ENERGY"
+  ];
+
+  var ROASTS = [
+    "Bro… das ist <b>{top}</b>.",
+    "Kein Front aber: <b>{top}</b> 🤝",
+    "Chat, ist das real? <b>{top}</b>.",
+    "Ehre wer <b>{top}</b> sagt.",
+    "Heute: <b>{top}</b>. Morgen: Final Boss.",
+    "Wenn das kein <b>{top}</b> ist, dann weiß ich auch nicht.",
+    "Nur eine Sache: <b>{top}</b>. Punkt.",
+    "Digger… <b>{top}</b> ist insane.",
+    "Sei ehrlich: <b>{top}</b> passt zu JB29.",
+    "Das ist nicht cringe – das ist <b>{top}</b>."
+  ];
+
+  // --------- storage ----------
+  var STORAGE = "jb29_vibecheck_xxl_store";
+  var CLASS   = "jb29_vibecheck_xxl_class";
+
+  function loadStore(){
+    var raw=null; try{ raw = localStorage.getItem(STORAGE); }catch(e){}
+    return raw ? safeJsonParse(raw, {byTarget:{}, log:[]}) : {byTarget:{}, log:[]};
+  }
+  function saveStore(db){ try{ localStorage.setItem(STORAGE, JSON.stringify(db)); }catch(e){} }
+
+  function loadClass(){
+    var raw=null; try{ raw = localStorage.getItem(CLASS); }catch(e){}
+    return raw ? safeJsonParse(raw, {counts:{}, total:0, log:[]}) : {counts:{}, total:0, log:[]};
+  }
+  function saveClass(c){ try{ localStorage.setItem(CLASS, JSON.stringify(c)); }catch(e){} }
+
+  function addVote(targetId, picks){
+    var db = loadStore();
+    if(!db.byTarget[targetId]) db.byTarget[targetId] = {counts:{}, total:0, last:0};
+    for(var i=0;i<picks.length;i++){
+      var k = picks[i];
+      db.byTarget[targetId].counts[k] = (db.byTarget[targetId].counts[k]||0) + 1;
+    }
+    db.byTarget[targetId].total += 1;
+    db.byTarget[targetId].last = now();
+    db.log.push({t:targetId, p:picks, ts:now()});
+    saveStore(db);
+
+    var cl = loadClass();
+    for(i=0;i<picks.length;i++){
+      var kk = picks[i];
+      cl.counts[kk] = (cl.counts[kk]||0) + 1;
+    }
+    cl.total += 1;
+    cl.log.push({p:picks, ts:now()});
+    // keep 7d
+    var cutoff = now() - 7*24*60*60*1000;
+    var newLog = [];
+    for(i=0;i<cl.log.length;i++){ if(cl.log[i].ts >= cutoff) newLog.push(cl.log[i]); }
+    cl.log = newLog;
+    saveClass(cl);
+  }
+
+  function getResults(targetId){
+    var db = loadStore();
+    var e = db.byTarget[targetId];
+    if(!e) return {total:0, counts:{}};
+    return {total:e.total||0, counts:e.counts||{}};
+  }
+
+  function top3(counts){
+    var arr=[];
+    for(var k in counts){ if(counts.hasOwnProperty(k)) arr.push([k, counts[k]]); }
+    arr.sort(function(a,b){ return b[1]-a[1]; });
+    return arr.slice(0,3);
+  }
+  function pct(part,total){ if(!total) return 0; return Math.round((part/total)*100); }
+
+  function levelFromXP(xp){
+    // smoother curve for XXL
+    if(xp < 60) return 1;
+    if(xp < 140) return 2;
+    if(xp < 260) return 3;
+    if(xp < 420) return 4;
+    if(xp < 620) return 5;
+    if(xp < 860) return 6;
+    if(xp < 1140) return 7;
+    if(xp < 1460) return 8;
+    if(xp < 1820) return 9;
+    return 10;
+  }
+
+  // --------- screens ----------
+  var scr = {
+    start: $("scrStart"),
+    how: $("scrHow"),
+    create: $("scrCreate"),
+    vote: $("scrVote"),
+    res: $("scrRes"),
+    classb: $("scrClass")
+  };
+  function show(name){
+    for(var k in scr){ if(scr.hasOwnProperty(k)) scr[k].style.display = (k===name) ? "block" : "none"; }
+    window.scrollTo(0,0);
+  }
+
+  // --------- chaos ----------
+  function getChaos(){
+    var v="0"; try{ v = localStorage.getItem("jb29_chaos_xxl") || "0"; }catch(e){}
+    return v==="1";
+  }
+  function setChaos(on){
+    try{ localStorage.setItem("jb29_chaos_xxl", on ? "1":"0"); }catch(e){}
+    $("chaosTxt").innerHTML = on ? "ON 🔥" : "OFF";
+    $("pillChaos").className = on ? "pill on" : "pill";
+  }
+  setChaos(getChaos());
+
+  // --------- links ----------
+  function newId(){
+    return (""+Math.random()).replace("0.","") + "-" + (""+now()).slice(-6);
+  }
+  function makeVoteLink(t){ return baseUrl() + "?mode=vote&t=" + enc(t); }
+  function makeReturnLink(t, picks){ return baseUrl() + "?mode=return&t=" + enc(t) + "&p=" + enc(picks.join("|")); }
+  function makeResLink(t){ return baseUrl() + "?mode=res&t=" + enc(t); }
+  function makePingLink(t, msg){ return baseUrl() + "?mode=ping&t=" + enc(t) + "&m=" + enc(msg||""); }
+  function makePosterLink(t){ return baseUrl() + "?mode=poster&t=" + enc(t); }
+
+  // --------- vote ui ----------
+  var currentTarget = "";
+  var selected = [];
+
+  function shuffle(arr){
+    var a = arr.slice(0);
+    for(var i=a.length-1;i>0;i--){
+      var j = rnd(i+1);
+      var tmp = a[i]; a[i]=a[j]; a[j]=tmp;
+    }
+    return a;
+  }
+
+  function renderVote(){
+    selected = [];
+    $("cnt").innerHTML = "0";
+    $("btnSubmit").disabled = true;
+    var grid = $("grid");
+    grid.innerHTML = "";
+    var list = shuffle(VIBES);
+
+    for(var i=0;i<list.length;i++){
+      (function(item){
+        var div = document.createElement("div");
+        div.className = "chip";
+        div.innerHTML = "<div class='t'>"+item.t+"</div><div class='d'>"+item.d+"</div>";
+        div.addEventListener("click", function(ev){
+          ev.preventDefault();
+          var k = item.t;
+          var idx = -1;
+          for(var ii=0; ii<selected.length; ii++){ if(selected[ii]===k){ idx=ii; break; } }
+          if(idx>=0){
+            selected.splice(idx,1);
+            div.className = "chip";
+          } else {
+            if(selected.length>=3){ showToast("Nur 3, Digga 💀"); return; }
+            selected.push(k);
+            div.className = "chip sel";
+          }
+          $("cnt").innerHTML = ""+selected.length;
+          $("btnSubmit").disabled = (selected.length!==3);
+        }, false);
+        grid.appendChild(div);
+      })(list[i]);
+    }
+  }
+
+  function submitVote(){
+    if(selected.length!==3){ showToast("Wähl genau 3 💀"); return; }
+    var ret = makeReturnLink(currentTarget, selected);
+    var msg = "JB29 VIBE CHECK 💀 (XXL)\nIch hab gevotet. Öffne den Return-Link:\n" + ret;
+    copyText(msg);
+    showToast("Return-Link kopiert ✅");
+    show("start");
+  }
+
+  // --------- poster (SVG, no canvas) ----------
+  function escXml(s){
+    s = String(s||"");
+    s = s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
+    return s;
+  }
+
+  function svgPoster(topLabel, totalVotes, lvl, xp, winners){
+    // winners: array of [label, count]
+    var w1 = winners[0] ? winners[0][0] : "Noch keine Votes";
+    var w2 = winners[1] ? winners[1][0] : "Post den Link";
+    var w3 = winners[2] ? winners[2][0] : "Dann kommt’s";
+    var p1 = winners[0] ? (Math.round((winners[0][1]/(totalVotes||1))*100)+"%") : "0%";
+    var p2 = winners[1] ? (Math.round((winners[1][1]/(totalVotes||1))*100)+"%") : "0%";
+    var p3 = winners[2] ? (Math.round((winners[2][1]/(totalVotes||1))*100)+"%") : "0%";
+
+    var chaos = getChaos();
+
+    var title = chaos ? "CHAOS MODE 🔥" : "BRAINROT XXL 🧠";
+    var badge = "Votes: "+totalVotes+" · XP: "+xp+" · Lvl "+lvl;
+
+    var svg = ""
+    + "<?xml version='1.0' encoding='UTF-8'?>"
+    + "<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920' viewBox='0 0 1080 1920'>"
+    + "<defs>"
+    + "  <linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>"
+    + "    <stop offset='0' stop-color='#0b0b10'/>"
+    + "    <stop offset='0.35' stop-color='"+(chaos?"#1c0b1c":"#0b1326")+"'/>"
+    + "    <stop offset='0.75' stop-color='#0b0b10'/>"
+    + "    <stop offset='1' stop-color='#0b0b10'/>"
+    + "  </linearGradient>"
+    + "  <radialGradient id='p1' cx='25%' cy='25%' r='60%'>"
+    + "    <stop offset='0' stop-color='rgba(255,43,214,0.35)'/>"
+    + "    <stop offset='1' stop-color='rgba(0,0,0,0)'/>"
+    + "  </radialGradient>"
+    + "  <radialGradient id='p2' cx='78%' cy='20%' r='65%'>"
+    + "    <stop offset='0' stop-color='rgba(43,124,255,0.30)'/>"
+    + "    <stop offset='1' stop-color='rgba(0,0,0,0)'/>"
+    + "  </radialGradient>"
+    + "  <filter id='shadow' x='-20%' y='-20%' width='140%' height='140%'>"
+    + "    <feDropShadow dx='0' dy='14' stdDeviation='18' flood-color='rgba(0,0,0,0.55)'/>"
+    + "  </filter>"
+    + "</defs>"
+    + "<rect width='1080' height='1920' fill='url(#g)'/>"
+    + "<rect width='1080' height='1920' fill='url(#p1)'/>"
+    + "<rect width='1080' height='1920' fill='url(#p2)'/>"
+
+    + "<g filter='url(#shadow)'>"
+    + "  <rect x='90' y='110' rx='54' ry='54' width='900' height='118' fill='rgba(255,255,255,0.08)' stroke='rgba(255,255,255,0.14)' stroke-width='2'/>"
+    + "  <text x='140' y='188' fill='#f6f6ff' font-size='56' font-family='Arial' font-weight='900'>JB29 VIBE CHECK</text>"
+    + "  <text x='870' y='188' fill='#f6f6ff' font-size='56' font-family='Arial' font-weight='900'>⚽🐐</text>"
+    + "</g>"
+
+    + "<text x='90' y='320' fill='rgba(246,246,255,0.82)' font-size='34' font-family='Arial' font-weight='800'>"+escXml(title)+"</text>"
+    + "<text x='90' y='410' fill='#f6f6ff' font-size='90' font-family='Arial' font-weight='900'>"+escXml(topLabel)+"</text>"
+    + "<text x='90' y='470' fill='rgba(246,246,255,0.72)' font-size='28' font-family='Arial' font-weight='700'>"+escXml(badge)+"</text>"
+
+    + "<g filter='url(#shadow)'>"
+    + "  <rect x='90' y='560' rx='34' ry='34' width='900' height='740' fill='rgba(255,255,255,0.07)' stroke='rgba(255,255,255,0.12)' stroke-width='2'/>"
+    + "</g>"
+    + "<text x='140' y='640' fill='rgba(246,246,255,0.9)' font-size='42' font-family='Arial' font-weight='900'>DEINE FREUNDE SAGEN:</text>"
+
+    + "<g>"
+    + "  <rect x='130' y='700' rx='26' ry='26' width='820' height='150' fill='rgba(0,0,0,0.20)' stroke='rgba(255,255,255,0.10)' stroke-width='2'/>"
+    + "  <text x='160' y='792' fill='#f6f6ff' font-size='56' font-family='Arial' font-weight='900'>🥇</text>"
+    + "  <text x='240' y='792' fill='#f6f6ff' font-size='46' font-family='Arial' font-weight='900'>"+escXml(w1).slice(0,22)+"</text>"
+    + "  <text x='870' y='792' fill='"+(chaos?"#ff2bd6":"#00d084")+"' font-size='54' font-family='Arial' font-weight='900'>"+escXml(p1)+"</text>"
+    + "</g>"
+
+    + "<g>"
+    + "  <rect x='130' y='880' rx='26' ry='26' width='820' height='150' fill='rgba(0,0,0,0.20)' stroke='rgba(255,255,255,0.10)' stroke-width='2'/>"
+    + "  <text x='160' y='972' fill='#f6f6ff' font-size='56' font-family='Arial' font-weight='900'>🥈</text>"
+    + "  <text x='240' y='972' fill='#f6f6ff' font-size='46' font-family='Arial' font-weight='900'>"+escXml(w2).slice(0,22)+"</text>"
+    + "  <text x='870' y='972' fill='"+(chaos?"#2b7cff":"#ffcc00")+"' font-size='54' font-family='Arial' font-weight='900'>"+escXml(p2)+"</text>"
+    + "</g>"
+
+    + "<g>"
+    + "  <rect x='130' y='1060' rx='26' ry='26' width='820' height='150' fill='rgba(0,0,0,0.20)' stroke='rgba(255,255,255,0.10)' stroke-width='2'/>"
+    + "  <text x='160' y='1152' fill='#f6f6ff' font-size='56' font-family='Arial' font-weight='900'>🥉</text>"
+    + "  <text x='240' y='1152' fill='#f6f6ff' font-size='46' font-family='Arial' font-weight='900'>"+escXml(w3).slice(0,22)+"</text>"
+    + "  <text x='870' y='1152' fill='rgba(246,246,255,0.85)' font-size='54' font-family='Arial' font-weight='900'>"+escXml(p3)+"</text>"
+    + "</g>"
+
+    + "<text x='90' y='1470' fill='rgba(246,246,255,0.78)' font-size='36' font-family='Arial' font-weight='800'>Screenshot → poste im Klassenchat</text>"
+    + "<text x='90' y='1550' fill='#f6f6ff' font-size='54' font-family='Arial' font-weight='900'>JB29 GOAT 🐐</text>"
+    + "<text x='90' y='1605' fill='rgba(246,246,255,0.55)' font-size='30' font-family='Arial' font-weight='700'>Project & made for Justus' Birthday 🎂</text>"
+    + "<text x='90' y='1660' fill='rgba(246,246,255,0.35)' font-size='28' font-family='Arial' font-weight='700'>(link-basiert, no app) — Brainrot XXL</text>"
+    + "</svg>";
+
+    return svg;
+  }
+
+  function setPoster(svg){
+    // data URL (utf8) for iframe
+    var dataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    $("posterFrame").src = dataUrl;
+    // store last poster svg for download
+    try{ localStorage.setItem("jb29_last_poster_svg", svg); }catch(e){}
+  }
+
+  function downloadPoster(){
+    var svg = null;
+    try{ svg = localStorage.getItem("jb29_last_poster_svg"); }catch(e){}
+    if(!svg){ showToast("Poster fehlt – erst aktualisieren"); return; }
+    var blob = new Blob([svg], {type:"image/svg+xml"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "JB29-vibe-poster.svg";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 1200);
+    showToast("Download ✅");
+  }
+
+  // --------- results ui ----------
+  function renderResults(extraRoast){
+    var res = getResults(currentTarget);
+    var winners = top3(res.counts);
+    var total = res.total || 0;
+
+    var title = TITLES[rnd(TITLES.length)];
+    if(getChaos()) title = "🔥 CHAOS MODE";
+
+    var xp = total * (getChaos()? 14: 12);
+    var lvl = levelFromXP(xp);
+
+    $("xp").innerHTML = ""+xp;
+    $("lvl").innerHTML = ""+lvl;
+    $("votes").innerHTML = ""+total;
+
+    var html = "";
+    html += "<div style='display:flex; align-items:center; justify-content:space-between; gap:10px;'>";
+    html += "<div class='big'>"+title+"</div>";
+    html += "<span class='tag'>Votes: <b>"+total+"</b></span>";
+    html += "</div>";
+
+    if(!winners.length){
+      html += "<div class='rank'><div class='l'>🫠 <div><div style='font-weight:900'>Noch keine Votes</div><div class='small'>Schick deinen Link in den Chat.</div></div></div><div style='font-weight:900'>0%</div></div>";
+    } else {
+      var medals = ["🥇","🥈","🥉"];
+      for(var i=0;i<winners.length;i++){
+        var lab = winners[i][0];
+        var c = winners[i][1];
+        var p = pct(c,total);
+        html += "<div class='rank'><div class='l'>"+medals[i]+" <div><div style='font-weight:900'>"+lab+"</div><div class='small'>"+c+" vote"+(c===1?"":"s")+"</div></div></div><div style='font-weight:900'>"+p+"%</div></div>";
+      }
+    }
+
+    if(extraRoast){
+      var topLabel = winners.length ? winners[0][0] : "Cooked";
+      var roast = ROASTS[rnd(ROASTS.length)].replace("{top}", topLabel);
+      html += "<div class='hr'></div>";
+      html += "<div class='panel' style='border-color: rgba(255,204,0,.20); background: rgba(255,204,0,.06)'>";
+      html += "<div style='font-weight:900;'>Roast 🔥</div>";
+      html += "<div style='margin-top:6px; color: rgba(255,255,255,.88)'>"+roast+"</div>";
+      html += "</div>";
+    }
+
+    html += "<div class='hint'>Poster aktualisieren → screenshotten → posten → mehr Votes → mehr XP.</div>";
+
+    $("resPanel").innerHTML = html;
+
+    // poster based on top vibe
+    var top = winners.length ? winners[0][0] : "Noch keine Votes";
+    setPoster(svgPoster(top, total, lvl, xp, winners));
+  }
+
+  // --------- classboard ----------
+  function renderClassboard(){
+    var cl = loadClass();
+    // recompute weekly from log (7d)
+    var weeklyCounts = {};
+    for(var i=0;i<cl.log.length;i++){
+      var picks = cl.log[i].p;
+      for(var j=0;j<picks.length;j++){
+        weeklyCounts[picks[j]] = (weeklyCounts[picks[j]]||0)+1;
+      }
+    }
+    var t3 = top3(weeklyCounts);
+
+    var html = "";
+    html += "<div style='display:flex; align-items:center; justify-content:space-between; gap:10px;'>";
+    html += "<div class='big'>Klassen-Leaderboard</div><span class='tag'>Votes: <b>"+(cl.total||0)+"</b></span>";
+    html += "</div>";
+    if(!t3.length){
+      html += "<div class='small' style='margin-top:10px;'>Noch keine Daten. Export/Import nutzen.</div>";
+    } else {
+      var medals = ["🥇","🥈","🥉"];
+      for(var k=0;k<t3.length;k++){
+        html += "<div class='rank'><div class='l'>"+medals[k]+" <div><div style='font-weight:900'>"+t3[k][0]+"</div><div class='small'>"+t3[k][1]+" picks (7d)</div></div></div><div class='small'>class</div></div>";
+      }
+    }
+    html += "<div class='hint'>Ohne Backend ist das ein Spielzeug-Leaderboard – aber im Klassenchat wirkt’s. 😈</div>";
+    $("classTop").innerHTML = html;
+  }
+
+  function exportClassCode(){
+    var cl = loadClass();
+    var payload = {v:1, ts:now(), counts:cl.counts, total:cl.total, log:cl.log};
+    var txt = "JB29CLASS|" + JSON.stringify(payload);
+    copyText(txt);
+  }
+
+  function importClassCode(){
+    var txt = ($("importBox").value||"").trim();
+    if(!txt){ showToast("Kein Code 😅"); return; }
+    if(txt.indexOf("JB29CLASS|")!==0){ showToast("Falscher Code"); return; }
+    var json = txt.substring("JB29CLASS|".length);
+    var data = safeJsonParse(json, null);
+    if(!data || !data.counts){ showToast("Code kaputt"); return; }
+
+    var cl = loadClass();
+    for(var k in data.counts){
+      if(data.counts.hasOwnProperty(k)){
+        cl.counts[k] = (cl.counts[k]||0) + (data.counts[k]||0);
+      }
+    }
+    cl.total = (cl.total||0) + (data.total||0);
+
+    if(data.log && data.log.length){
+      for(var i=0;i<data.log.length;i++){ cl.log.push(data.log[i]); }
+      var cutoff = now() - 7*24*60*60*1000;
+      var newLog = [];
+      for(i=0;i<cl.log.length;i++){ if(cl.log[i].ts >= cutoff) newLog.push(cl.log[i]); }
+      cl.log = newLog;
+    }
+    saveClass(cl);
+    $("importBox").value = "";
+    renderClassboard();
+    showToast("Import ✅");
+  }
+
+  function resetClass(){
+    saveClass({counts:{}, total:0, log:[]});
+    renderClassboard();
+    showToast("Classboard reset ✅");
+  }
+
+  // --------- routing ----------
+  function route(){
+    var mode = dec(getParam("mode"));
+    var t = dec(getParam("t"));
+    var p = dec(getParam("p"));
+    var m = dec(getParam("m"));
+
+    if(mode==="poster" && t){
+      currentTarget = t;
+      // poster-only view: show results + poster
+      renderResults(false);
+      show("res");
+      showToast("Poster Mode");
+      return;
+    }
+
+    if(mode==="ping"){
+      if(m) showToast("Ping: "+m);
+      show("start");
+      return;
+    }
+
+    if(mode==="vote" && t){
+      currentTarget = t;
+      renderVote();
+      show("vote");
+      return;
+    }
+
+    if(mode==="return" && t && p){
+      currentTarget = t;
+      var picks = p.split("|");
+      var clean=[];
+      for(var i=0;i<picks.length;i++){
+        if(picks[i]) clean.push(picks[i]);
+        if(clean.length>=3) break;
+      }
+      if(clean.length===3){
+        addVote(currentTarget, clean);
+        var total = getResults(currentTarget).total;
+        if(total===7 || total===13 || total===20 || total===29) showToast("🎉 Event unlocked! Votes: "+total);
+        else showToast("Vote gespeichert ✅");
+      } else {
+        showToast("Return-Link kaputt");
+      }
+      window.history.replaceState(null,"", makeResLink(currentTarget));
+      renderResults(false);
+      show("res");
+      return;
+    }
+
+    if(mode==="res" && t){
+      currentTarget = t;
+      renderResults(false);
+      show("res");
+      return;
+    }
+
+    show("start");
+  }
+
+  // --------- events ----------
+  $("btnCreate").addEventListener("click", function(){
+    currentTarget = newId();
+    var link = makeVoteLink(currentTarget);
+    $("linkBox").value = link;
+    show("create");
+    showToast("Link ready ✅");
+  });
+
+  $("btnCopyLink").addEventListener("click", function(){
+    var link = $("linkBox").value;
+    if(!link){ showToast("Erst Link erstellen"); return; }
+    copyText(link);
+  });
+
+  $("btnCopyMsg").addEventListener("click", function(){
+    var link = $("linkBox").value;
+    if(!link){ showToast("Erst Link erstellen"); return; }
+    var txt = "JB29 VIBE CHECK 💀 (Brainrot XXL)\nRate meinen Vibe (3 auswählen):\n"+link;
+    copyText(txt);
+  });
+
+  $("btnGoRes").addEventListener("click", function(){
+    if(!currentTarget){ showToast("Erst Link erstellen"); return; }
+    window.location.href = makeResLink(currentTarget);
+  });
+
+  $("btnBackCreate").addEventListener("click", function(){ show("start"); });
+
+  $("btnSubmit").addEventListener("click", submitVote);
+  $("btnCancelVote").addEventListener("click", function(){ window.location.href = baseUrl(); });
+
+  $("btnRoast").addEventListener("click", function(){ renderResults(true); showToast("Roast 🔥"); });
+  $("btnRandom").addEventListener("click", function(){
+    var pick = VIBES[rnd(VIBES.length)].t;
+    showToast("Random: <b>"+pick+"</b>");
+  });
+
+  $("btnCopyShare").addEventListener("click", function(){
+    if(!currentTarget){ showToast("Kein Target"); return; }
+    var res = getResults(currentTarget);
+    var winners = top3(res.counts);
+    var top = winners.length ? winners[0][0] : "Noch keine Votes";
+    var txt = "JB29 VIBE CHECK 🐐\nTop: "+top+"\nVotes: "+(res.total||0)+"\nPoster: "+makePosterLink(currentTarget);
+    copyText(txt);
+  });
+
+  $("btnPoster").addEventListener("click", function(){ renderResults(false); showToast("Poster updated ✅"); });
+  $("btnDownloadPoster").addEventListener("click", downloadPoster);
+
+  $("btnCopyPosterLink").addEventListener("click", function(){
+    if(!currentTarget){ showToast("Kein Target"); return; }
+    copyText(makePosterLink(currentTarget));
+  });
+
+  $("btnPing").addEventListener("click", function(){
+    if(!currentTarget){ showToast("Erst Link erstellen"); return; }
+    var msg = $("pingText").value || "Ey rate meinen Vibe 😭";
+    var link = makePingLink(currentTarget, msg);
+    copyText(msg + "\n" + link);
+  });
+
+  $("btnChaos").addEventListener("click", function(){
+    var on = !getChaos();
+    setChaos(on);
+    showToast(on ? "Chaos ON 🔥" : "Chaos OFF");
+  });
+
+  $("btnHow").addEventListener("click", function(){ show("how"); });
+  $("btnBackHow").addEventListener("click", function(){ show("start"); });
+
+  $("btnClass").addEventListener("click", function(){ renderClassboard(); show("classb"); });
+  $("btnClass2").addEventListener("click", function(){ renderClassboard(); show("classb"); });
+  $("btnBackClass").addEventListener("click", function(){ show("start"); });
+
+  $("btnExport").addEventListener("click", function(){ exportClassCode(); showToast("Export kopiert ✅"); });
+  $("btnImport").addEventListener("click", importClassCode);
+  $("btnResetClass").addEventListener("click", resetClass);
+
+  $("btnHome").addEventListener("click", function(){ window.location.href = baseUrl(); });
+
+  $("btnTestLink").addEventListener("click", function(){
+    if(!currentTarget){ showToast("Erst Link erstellen"); return; }
+    // open vote link (simulate from same device)
+    window.location.href = makeVoteLink(currentTarget);
+  });
+
+  // crash guard
+  try{ route(); }
+  catch(e){
+    try{
+      $("errBox").style.display = "block";
+      $("errMsg").innerHTML = (e && e.stack) ? e.stack : String(e);
+    }catch(_){}
+  }
+
+})();</script>
+</body>
+</html>
